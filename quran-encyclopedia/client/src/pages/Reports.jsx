@@ -54,6 +54,7 @@ export default function Reports() {
   if (!coverage || !indicators || !assets) return <Loading label="جارٍ تجهيز التقارير…" />;
 
   const c = coverage.summary;
+  const quran = indicators.summary.quran;
   const totalWords = indicators.rows.reduce((s, r) => s + r.words, 0);
   const totalLetters = indicators.rows.reduce((s, r) => s + r.letters, 0);
 
@@ -207,15 +208,15 @@ export default function Reports() {
               <div className="k">حرف</div>
             </div>
             <div className="cell">
-              <div className="v">{nf1(totalWords / 6236)}</div>
+              <div className="v">{nf1(totalWords / quran.ayahs)}</div>
               <div className="k">متوسط كلمات الآية</div>
             </div>
             <div className="cell">
-              <div className="v">{nf(604)}</div>
+              <div className="v">{nf(quran.pages)}</div>
               <div className="k">صفحة مصحفية</div>
             </div>
             <div className="cell">
-              <div className="v">{nf(30)}</div>
+              <div className="v">{nf(quran.juz)}</div>
               <div className="k">جزءًا</div>
             </div>
           </div>

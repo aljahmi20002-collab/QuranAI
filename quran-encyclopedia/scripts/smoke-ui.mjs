@@ -18,7 +18,14 @@ const PAGES = [
   { path: '/surahs', expect: ['الفاتحة', 'البقرة', 'سورة'] },
   { path: '/surahs/1', expect: ['الفاتحة', 'معرض الآيات', 'المؤشرات'] },
   { path: '/surahs/7', expect: ['الأعراف', 'المؤشرات'] },
-  { path: '/reports', expect: ['تقرير التغطية', '100'] },
+  {
+    path: '/reports',
+    expect: ['تقرير التغطية', '100'],
+    interactions: [
+      { button: 'تقرير المؤشرات الإحصائية', expect: ['متوسط كلمات الآية', '79,848'] },
+      { button: 'تقرير الأصول الرقمية', expect: ['جرد حسب نوع الملف', 'صور الآيات'] },
+    ],
+  },
   { path: '/search?q=%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86', expect: ['نتيجة'] },
 ];
 
@@ -38,6 +45,25 @@ const result = await build({
 });
 const bundle = result.outputFiles[0].text;
 console.log(`✔ الحزمة جاهزة (${((Date.now() - t0) / 1000).toFixed(1)}ث، ${(bundle.length / 1024).toFixed(0)} ك.ب)`);
+
+async function waitForContent(window, expected, errors, timeoutMs = 6000) {
+  const deadline = Date.now() + timeoutMs;
+  let text = '';
+  let missing = expected;
+  while (Date.now() < deadline && !errors.length) {
+    text = window.document.body.textContent || '';
+    missing = expected.filter((item) => !text.includes(item));
+    if (!missing.length) {
+      // فترة استقرار قصيرة لالتقاط أخطاء الطلبات اللاحقة
+      await new Promise((resolve) => setTimeout(resolve, 120));
+      text = window.document.body.textContent || '';
+      missing = expected.filter((item) => !text.includes(item));
+      if (!missing.length) return { text, missing };
+    }
+    await new Promise((resolve) => setTimeout(resolve, 50));
+  }
+  return { text, missing };
+}
 
 let failed = 0;
 for (const p of PAGES) {
@@ -75,11 +101,29 @@ for (const p of PAGES) {
     errors.push('eval: ' + e.message);
   }
 
-  // انتظار اكتمال التحميل والطلبات
-  await new Promise((r) => setTimeout(r, 3000));
+  const missing = [];
+  const initial = await waitForContent(window, p.expect, errors);
+  missing.push(...initial.missing);
+
+  if (!errors.length && !missing.length) {
+    for (const interaction of p.interactions || []) {
+      const button = [...window.document.querySelectorAll('button')].find((el) =>
+        el.textContent.includes(interaction.button)
+      );
+      if (!button) {
+        errors.push(`تعذر العثور على زر: ${interaction.button}`);
+        break;
+      }
+      button.click();
+      const screen = await waitForContent(window, interaction.expect, errors);
+      if (screen.missing.length) {
+        missing.push(`${interaction.button}: ${screen.missing.join('، ')}`);
+      }
+      if (errors.length || screen.missing.length) break;
+    }
+  }
 
   const text = window.document.body.textContent || '';
-  const missing = p.expect.filter((t) => !text.includes(t));
   const ok = !errors.length && !missing.length;
   if (!ok) failed += 1;
   console.log(`${ok ? '✔' : '✘'} ${p.path}`);

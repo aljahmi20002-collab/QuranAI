@@ -52,19 +52,14 @@ function globalStats() {
     chars: scalar('SELECT SUM(chars) c FROM surahs'),
     juz: scalar('SELECT COUNT(*) c FROM juz_ranges'),
     pages: scalar('SELECT COUNT(*) c FROM page_ranges'),
-    rukus: scalar('SELECT COUNT(*) c FROM juz_ranges') && scalar(
-      'SELECT MAX(ruku) c FROM ayahs'
-    ),
+    rukus: scalar('SELECT COUNT(DISTINCT ruku) c FROM ayahs'),
     sajdas: scalar('SELECT SUM(sajda_count) c FROM surahs'),
     manzils: scalar('SELECT MAX(manzil) c FROM ayahs'),
     meccaSurahs: scalar("SELECT COUNT(*) c FROM surahs WHERE revelation='Mecca'"),
     madinaSurahs: scalar("SELECT COUNT(*) c FROM surahs WHERE revelation='Madina'"),
     meccaAyahs: scalar("SELECT SUM(ayah_count) c FROM surahs WHERE revelation='Mecca'"),
     madinaAyahs: scalar("SELECT SUM(ayah_count) c FROM surahs WHERE revelation='Madina'"),
-    firstRevelation: "SELECT 'مكية' AS x", // تُحسب أدناه
   };
-  quran.rukus = scalar('SELECT COUNT(DISTINCT ruku) c FROM ayahs');
-  delete quran.firstRevelation;
 
   const images = {
     found: scalar('SELECT SUM(images_found) c FROM surahs'),
@@ -309,7 +304,10 @@ api.get('/surahs/:id(\\d+)/ayahs', (req, res) => {
 
 api.get('/search', (req, res) => {
   const qRaw = String(req.query.q || '').trim();
-  const limit = Math.min(Number(req.query.limit) || 30, 100);
+  const requestedLimit = Number(req.query.limit);
+  const limit = Number.isFinite(requestedLimit)
+    ? Math.min(Math.max(Math.trunc(requestedLimit) || 30, 1), 100)
+    : 30;
   const surahFilter = Number(req.query.surah) || 0;
   if (!qRaw) return res.status(400).json({ error: 'أدخل نص البحث' });
 

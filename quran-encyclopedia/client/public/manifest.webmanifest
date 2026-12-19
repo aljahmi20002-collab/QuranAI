@@ -1,0 +1,14 @@
+{
+  "name": "الموسوعة القرآنية المصورة",
+  "short_name": "الموسوعة القرآنية",
+  "description": "لوحات معلوماتية وتقارير ومؤشرات للمصحف الشريف — كمبيوتر وموبايل",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b1512",
+  "theme_color": "#0b1512",
+  "icons": [
+    { "src": "/icon.jpg", "sizes": "512x512", "type": "image/jpeg", "purpose": "any" }
+  ]
+}

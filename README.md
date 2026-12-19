@@ -20,4 +20,6 @@ npm install
 npm run production    # بناء القاعدة والواجهة ثم التشغيل على المنفذ 3001
 ```
 
+الواجهة تستخدم خطوطًا عربية محلية: **Noto Naskh Arabic** للنص، **Noto Kufi Arabic** للعناوين، **Aref Ruqaa** لأسماء السور، **KFGQPC Uthmanic Hafs** للآيات، و**Amiri** للشروح.
+
 التفاصيل كاملة في: [quran-encyclopedia/README.md](quran-encyclopedia/README.md)

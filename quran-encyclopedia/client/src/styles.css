@@ -4,6 +4,15 @@
    سمة دافتية افتراضية + سمة فاتحة
    ============================================================ */
 
+/* خط حفص العثماني Unicode من مجمع الملك فهد — مخصص لعرض نص الآيات */
+@font-face {
+  font-family: 'KFGQPC Uthmanic Hafs';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./assets/fonts/kfgqpc-uthmanic-hafs-v18.woff2') format('woff2');
+}
+
 :root {
   --bg: #0b1512;
   --bg-soft: #0f1c18;
@@ -30,8 +39,11 @@
   --radius-sm: 10px;
   --sidebar-w: 250px;
   --header-h: 64px;
-  --font: 'Segoe UI', Tahoma, 'Noto Kufi Arabic', 'Helvetica Neue', Arial, sans-serif;
-  --font-quran: 'Traditional Arabic', 'Scheherazade New', 'Amiri', 'Noto Naskh Arabic', serif;
+  --font: 'Noto Naskh Arabic', 'Segoe UI', Tahoma, Arial, sans-serif;
+  --font-heading: 'Noto Kufi Arabic', 'Noto Naskh Arabic', sans-serif;
+  --font-ruqaa: 'Aref Ruqaa', 'Noto Naskh Arabic', serif;
+  --font-quran: 'KFGQPC Uthmanic Hafs', 'Noto Naskh Arabic', serif;
+  --font-tafsir: 'Amiri', 'Noto Naskh Arabic', serif;
   color-scheme: dark;
 }
 
@@ -68,6 +80,11 @@ body {
   -webkit-font-smoothing: antialiased;
   line-height: 1.6;
 }
+
+/* الخط الكوفي للعناوين، مع إبقاء النصوص العامة بخط النسخ */
+h1, h2, h3, h4, .card-title, .section-head h2 {
+  font-family: var(--font-heading);
+}
 a { color: inherit; text-decoration: none; }
 button, input, select { font-family: inherit; }
 ::selection { background: var(--accent-soft); }
@@ -103,7 +120,10 @@ button, input, select { font-family: inherit; }
   box-shadow: 0 6px 16px rgba(47, 191, 143, 0.35);
   flex: 0 0 auto;
 }
-.brand-title { font-weight: 800; font-size: 15px; line-height: 1.3; }
+.brand-title {
+  font-family: var(--font-ruqaa);
+  font-weight: 700; font-size: 17px; line-height: 1.3;
+}
 .brand-sub { font-size: 11px; color: var(--text-faint); }
 
 .nav-link {
@@ -159,7 +179,15 @@ button, input, select { font-family: inherit; }
   font-size: 14px; font-weight: 800; margin: 0 0 4px;
   display: flex; align-items: center; gap: 8px;
 }
-.card-sub { font-size: 12px; color: var(--text-faint); margin: 0 0 14px; }
+.card-sub {
+  font-family: var(--font-tafsir);
+  font-size: 13px; line-height: 1.75;
+  color: var(--text-faint); margin: 0 0 14px;
+}
+.tafsir-text {
+  font-family: var(--font-tafsir);
+  font-size: 1.08em; line-height: 2;
+}
 
 .kpi-grid {
   display: grid;
@@ -357,7 +385,10 @@ table.data a.link:hover { text-decoration: underline; }
 }
 .surah-card .body { padding: 13px 15px 15px; }
 .surah-card .row1 { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.surah-card .ar-name { font-size: 21px; font-weight: 800; margin: 6px 0 1px; font-family: var(--font-quran); }
+.surah-card .ar-name {
+  font-family: var(--font-ruqaa);
+  font-size: 23px; font-weight: 700; margin: 6px 0 1px;
+}
 .surah-card .en-name { font-size: 12px; color: var(--text-faint); }
 .surah-card .meta { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
 .surah-card .cover-fallback {
@@ -389,8 +420,8 @@ table.data a.link:hover { text-decoration: underline; }
   font-weight: 800; font-size: 17px; backdrop-filter: blur(6px);
 }
 .surah-hero h2 {
-  color: #fff; font-family: var(--font-quran);
-  font-size: 42px; margin: 8px 0 2px; font-weight: 800;
+  color: #fff; font-family: var(--font-ruqaa);
+  font-size: 46px; margin: 8px 0 2px; font-weight: 700;
   text-shadow: 0 4px 18px rgba(0, 0, 0, 0.5);
 }
 .surah-hero .en { color: rgba(255, 255, 255, 0.75); font-size: 14px; }
@@ -489,7 +520,7 @@ table.data a.link:hover { text-decoration: underline; }
 }
 .ayah-row.sajda .idx { background: var(--gold-soft); color: var(--gold); border-color: rgba(217,164,65,.35); }
 .ayah-row .text {
-  font-family: var(--font-quran); font-size: 24px; line-height: 2.1;
+  font-family: var(--font-quran); font-size: 24px; line-height: 2.25;
   color: var(--text); flex: 1; word-spacing: 4px;
 }
 .ayah-row .ayamarks { color: var(--gold); font-size: 17px; }
@@ -538,7 +569,7 @@ table.data a.link:hover { text-decoration: underline; }
   background: var(--accent-soft); color: var(--accent);
   display: grid; place-items: center; font-weight: 800;
 }
-.result-card .r-text { font-family: var(--font-quran); font-size: 21px; line-height: 2; flex: 1; }
+.result-card .r-text { font-family: var(--font-quran); font-size: 21px; line-height: 2.2; flex: 1; }
 .result-card .r-text mark {
   background: var(--gold-soft); color: var(--gold);
   border-radius: 4px; padding: 0 3px;
@@ -564,8 +595,9 @@ table.data a.link:hover { text-decoration: underline; }
 
 /* التذييل */
 .footnote {
+  font-family: var(--font-tafsir);
   margin-top: 26px; padding-top: 14px; border-top: 1px solid var(--line);
-  font-size: 11.5px; color: var(--text-faint); line-height: 1.9;
+  font-size: 12.5px; color: var(--text-faint); line-height: 2;
 }
 
 /* ------------------------------ استجابة ------------------------------ */
